@@ -1,48 +1,48 @@
-/* Acid Neo-Brutalism — Reusable Surfaces, Shadows, Motion & Overdrive Utilities */
+/* Dimka Neo-Brutalism — Reusable Surfaces, Shadows & Motion Utilities */
 
-/* Surfaces & Patterns */
+/* Surfaces & Patterns (automatically adapt to Normal and Acid modes) */
 .bg-acid-grid {
   background-image:
-    linear-gradient(to right, rgba(10, 10, 10, 0.14) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.14) 1px, transparent 1px);
+    linear-gradient(to right, var(--pattern-grid-light, rgba(10, 10, 10, 0.08)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid-light, rgba(10, 10, 10, 0.08)) 1px, transparent 1px);
   background-size: 32px 32px;
 }
 
 .bg-acid-grid-dark {
   background-image:
-    linear-gradient(to right, rgba(57, 255, 20, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 0, 170, 0.16) 1px, transparent 1px);
+    linear-gradient(to right, var(--pattern-grid-dark-v, rgba(79, 209, 139, 0.11)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-grid-dark-h, rgba(103, 198, 217, 0.11)) 1px, transparent 1px);
   background-size: 36px 36px;
 }
 
 .bg-acid-dots {
-  background-image: radial-gradient(#0A0A0A 1.75px, transparent 1.75px);
+  background-image: radial-gradient(var(--pattern-dot-color, rgba(10, 10, 10, 0.22)) 1.75px, transparent 1.75px);
   background-size: 16px 16px;
 }
 
 .bg-hazard-stripe {
   background: repeating-linear-gradient(
     -45deg,
-    #0A0A0A,
-    #0A0A0A 14px,
-    #E8FF00 14px,
-    #E8FF00 28px
+    var(--acid-black, #0A0A0A),
+    var(--acid-black, #0A0A0A) 14px,
+    var(--acid-yellow, #F2D55B) 14px,
+    var(--acid-yellow, #F2D55B) 28px
   );
 }
 
 .bg-hazard-pink {
   background: repeating-linear-gradient(
     -45deg,
-    #0A0A0A,
-    #0A0A0A 12px,
-    #FF00AA 12px,
-    #FF00AA 24px
+    var(--acid-black, #0A0A0A),
+    var(--acid-black, #0A0A0A) 12px,
+    var(--acid-pink, #C93B5F) 12px,
+    var(--acid-pink, #C93B5F) 24px
   );
 }
 
 .acid-top-stripe {
   height: 6px;
-  background: linear-gradient(90deg, #FF00AA, #E8FF00, #00F0FF);
+  background: linear-gradient(90deg, var(--acid-pink), var(--acid-yellow), var(--acid-cyan));
 }
 
 /* Hard Offset Shadows */
@@ -59,19 +59,19 @@
 }
 
 .brutal-shadow-lime {
-  box-shadow: var(--shadow-lime, 7px 7px 0 0 #39FF14);
+  box-shadow: var(--shadow-lime, 7px 7px 0 0 var(--acid-lime));
 }
 
 .brutal-shadow-pink {
-  box-shadow: var(--shadow-pink, 7px 7px 0 0 #FF00AA);
+  box-shadow: var(--shadow-pink, 7px 7px 0 0 var(--acid-pink));
 }
 
 .brutal-shadow-cyan {
-  box-shadow: var(--shadow-cyan, 7px 7px 0 0 #00F0FF);
+  box-shadow: var(--shadow-cyan, 7px 7px 0 0 var(--acid-cyan));
 }
 
 .brutal-shadow-yellow {
-  box-shadow: var(--shadow-yellow, 7px 7px 0 0 #E8FF00);
+  box-shadow: var(--shadow-yellow, 7px 7px 0 0 var(--acid-yellow));
 }
 
 /* Interactive Press Motion */
@@ -83,12 +83,12 @@
 
 .brutal-interactive:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 8px 8px 0 0 #0A0A0A;
+  box-shadow: 8px 8px 0 0 var(--acid-black, #0A0A0A);
 }
 
 .brutal-interactive:active {
   transform: translate(4px, 4px);
-  box-shadow: 2px 2px 0 0 #0A0A0A;
+  box-shadow: 2px 2px 0 0 var(--acid-black, #0A0A0A);
 }
 
 /* Marquee Animation */
@@ -127,78 +127,11 @@
   animation-play-state: paused;
 }
 
-/* Acid 200% Overdrive Mode */
-@keyframes acid-hue-wave {
-  0%, 100% {
-    filter: saturate(1.45) contrast(1.12) hue-rotate(0deg);
-  }
-  50% {
-    filter: saturate(1.65) contrast(1.16) hue-rotate(-24deg);
-  }
-}
-
-@keyframes acid-pulse-border {
-  0%, 100% {
-    outline-color: #FF00AA;
-  }
-  33% {
-    outline-color: #00F0FF;
-  }
-  66% {
-    outline-color: #39FF14;
-  }
-}
-
-.acid-overdrive main {
-  animation: acid-hue-wave 4s ease-in-out infinite;
-}
-
-.acid-overdrive header {
-  border-bottom-color: #FF00AA;
-  box-shadow: 0 5px 0 0 #39FF14;
-}
-
-.acid-overdrive h1,
-.acid-overdrive h2 {
-  text-shadow: 4px 0 0 #FF00AA, -4px 0 0 #00F0FF;
-}
-
-.acid-overdrive h3 {
-  text-shadow: 2px 0 0 #FF00AA, -2px 0 0 #39FF14;
-}
-
-.acid-overdrive .overdrive-tilt:nth-child(odd) {
-  transform: rotate(-1.8deg);
-  box-shadow: 9px 9px 0 0 #FF00AA;
-}
-
-.acid-overdrive .overdrive-tilt:nth-child(even) {
-  transform: rotate(1.8deg);
-  box-shadow: 9px 9px 0 0 #00F0FF;
-}
-
-.acid-overdrive .overdrive-tilt:hover {
-  transform: rotate(0deg) translate(-2px, -2px);
-}
-
-.acid-overdrive .overdrive-frame {
-  outline: 4px solid #FF00AA;
-  outline-offset: 4px;
-  animation: acid-pulse-border 1.1s linear infinite;
-}
-
 /* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   .animate-acid-marquee,
   .animate-acid-marquee-reverse {
     animation: none;
-  }
-  .acid-overdrive main,
-  .acid-overdrive .overdrive-frame {
-    animation: none;
-  }
-  .acid-overdrive main {
-    filter: saturate(1.45) contrast(1.12) hue-rotate(-14deg);
   }
   html {
     scroll-behavior: auto;

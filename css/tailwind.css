@@ -1,4 +1,4 @@
-/* Acid Neo-Brutalism — Tailwind CSS v4 Theme Entrypoint */
+/* Dimka Neo-Brutalism — Tailwind CSS v4 Theme Entrypoint (Normal + Acid modes) */
 /* Usage in your app CSS: @import "tailwindcss"; @import "dimka-design-system/tailwind.css"; */
 
 @import "./tokens.css";
@@ -11,16 +11,38 @@
   --font-mono: var(--font-code-family);
   --font-heading: var(--font-display-family);
 
-  --color-acid-yellow: #E8FF00;
-  --color-acid-lime: #39FF14;
-  --color-acid-pink: #FF00AA;
-  --color-acid-cyan: #00F0FF;
-  --color-acid-orange: #FF4D00;
-  --color-acid-violet: #9D00FF;
-  --color-acid-blue: #0047FF;
-  --color-acid-danger: #FF2A00;
-  --color-acid-black: #0A0A0A;
+  /* Mode-reactive brand tokens */
+  --color-acid-yellow: var(--acid-yellow);
+  --color-acid-lime: var(--acid-lime);
+  --color-acid-pink: var(--acid-pink);
+  --color-acid-pink-hover: var(--acid-pink-hover);
+  --color-acid-cyan: var(--acid-cyan);
+  --color-acid-cyan-hover: var(--acid-cyan-hover);
+  --color-acid-orange: var(--acid-orange);
+  --color-acid-orange-hover: var(--acid-orange-hover);
+  --color-acid-violet: var(--acid-violet);
+  --color-acid-blue: var(--acid-blue);
+  --color-acid-danger: var(--acid-danger);
+  --color-acid-danger-hover: var(--acid-danger-hover);
+  --color-acid-black: var(--acid-black);
 
+  /* Mode-reactive surfaces & section canvases */
+  --color-surface-soft: var(--surface-soft-yellow);
+  --color-surface-cream: var(--surface-cream);
+  --color-surface-dark: var(--surface-dark-panel);
+  --color-canvas-hero: var(--canvas-hero);
+  --color-canvas-edge: var(--canvas-edge);
+  --color-canvas-experience: var(--canvas-experience);
+  --color-canvas-projects: var(--canvas-projects);
+  --color-canvas-ai: var(--canvas-ai);
+  --color-canvas-stack: var(--canvas-stack);
+  --color-canvas-credentials: var(--canvas-credentials);
+  --color-canvas-footer: var(--canvas-footer);
+  --color-canvas-cta: var(--canvas-cta);
+  --color-marquee-secondary: var(--marquee-secondary-bg);
+  --color-marquee-sep: var(--marquee-secondary-sep);
+
+  /* Semantic shadcn tokens */
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);

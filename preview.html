@@ -3,28 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Acid Neo-Brutalism — Presentation Design System</title>
+  <title>Neo-Brutalism (Normal + Acid) — Design System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&family=Unbounded:wght@600;700;800;900&display=swap"
     rel="stylesheet"
   />
+  <link rel="stylesheet" href="./css/all.css" />
   <style>
-    :root {
-      --acid-yellow: #E8FF00;
-      --acid-lime: #39FF14;
-      --acid-pink: #FF00AA;
-      --acid-cyan: #00F0FF;
-      --acid-orange: #FF4D00;
-      --acid-violet: #9D00FF;
-      --acid-blue: #0047FF;
-      --acid-black: #0A0A0A;
-      --surface-white: #FFFFFF;
-      --surface-soft-yellow: #F5FF7A;
-      --surface-dark: #141414;
-    }
-
     * {
       box-sizing: border-box;
       border-radius: 0px;
@@ -32,18 +19,14 @@
 
     body {
       margin: 0;
-      background: var(--acid-yellow);
+      background-color: var(--canvas-hero);
       color: var(--acid-black);
-      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      font-family: var(--font-body-family);
       background-image:
-        linear-gradient(to right, rgba(10, 10, 10, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.14) 1px, transparent 1px);
+        linear-gradient(to right, var(--pattern-grid-light) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--pattern-grid-light) 1px, transparent 1px);
       background-size: 32px 32px;
-    }
-
-    .top-stripe {
-      height: 6px;
-      background: linear-gradient(90deg, #FF00AA, #E8FF00, #00F0FF);
+      transition: background-color 150ms ease;
     }
 
     .wrap {
@@ -53,13 +36,21 @@
     }
 
     h1, h2, h3, .font-display {
-      font-family: "Unbounded", system-ui, sans-serif;
+      font-family: var(--font-display-family);
       text-transform: uppercase;
       letter-spacing: -0.02em;
     }
 
     .font-mono {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .badge {
@@ -68,12 +59,37 @@
       border: 3px solid var(--acid-black);
       background: var(--acid-black);
       color: var(--acid-yellow);
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       box-shadow: 4px 4px 0 0 var(--acid-pink);
+    }
+
+    .mode-toggle {
+      cursor: pointer;
+      border: 3px solid var(--acid-black);
+      background: var(--surface-white);
+      color: var(--acid-black);
+      padding: 8px 16px;
+      font-family: var(--font-code-family);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 4px 4px 0 0 var(--acid-black);
+      transition: transform 110ms ease, box-shadow 110ms ease, background-color 110ms ease;
+    }
+
+    .mode-toggle[aria-pressed="true"] {
+      background: var(--acid-pink);
+      color: #FFFFFF;
+    }
+
+    .mode-toggle:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 0 var(--acid-black);
     }
 
     .hero-title {
@@ -126,7 +142,7 @@
     }
 
     .hint {
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 12px;
       font-weight: 800;
       background: #FFFFFF;
@@ -135,7 +151,6 @@
       box-shadow: 4px 4px 0 0 var(--acid-black);
     }
 
-    /* Color Grid */
     .swatches {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
@@ -167,7 +182,7 @@
       align-items: flex-end;
       justify-content: space-between;
       padding: 10px 12px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 12px;
       font-weight: 800;
     }
@@ -177,7 +192,7 @@
     }
 
     .swatch-name {
-      font-family: "Unbounded", sans-serif;
+      font-family: var(--font-display-family);
       font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
@@ -192,7 +207,6 @@
       line-height: 1.35;
     }
 
-    /* Typography Cards */
     .type-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -211,7 +225,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 12px;
       font-weight: 800;
       text-transform: uppercase;
@@ -221,7 +235,6 @@
       padding: 18px 16px;
     }
 
-    /* Patterns & Shadows */
     .pattern-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -240,46 +253,13 @@
     .pattern-label {
       background: var(--acid-black);
       color: var(--acid-yellow);
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 11px;
       font-weight: 800;
       padding: 4px 8px;
       text-transform: uppercase;
     }
 
-    .p-grid-light {
-      background-color: #E8FF00;
-      background-image:
-        linear-gradient(to right, rgba(10, 10, 10, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.16) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    .p-grid-dark {
-      background-color: #0A0A0A;
-      background-image:
-        linear-gradient(to right, rgba(57, 255, 20, 0.2) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 0, 170, 0.2) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    .p-dots {
-      background-color: #00F0FF;
-      background-image: radial-gradient(#0A0A0A 1.75px, transparent 1.75px);
-      background-size: 14px 14px;
-    }
-
-    .p-hazard {
-      background: repeating-linear-gradient(
-        -45deg,
-        #0A0A0A,
-        #0A0A0A 12px,
-        #E8FF00 12px,
-        #E8FF00 24px
-      );
-    }
-
-    /* 16:9 Slide Mockups */
     .slides-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -298,29 +278,6 @@
       position: relative;
     }
 
-    .slide-cover {
-      background-color: #E8FF00;
-      background-image:
-        linear-gradient(to right, rgba(10, 10, 10, 0.14) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.14) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-
-    .slide-kpi {
-      background-color: #00F0FF;
-      background-image: radial-gradient(#0A0A0A 1.5px, transparent 1.5px);
-      background-size: 12px 12px;
-    }
-
-    .slide-arch {
-      background-color: #0A0A0A;
-      color: #FFFFFF;
-      background-image:
-        linear-gradient(to right, rgba(57, 255, 20, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 0, 170, 0.16) 1px, transparent 1px);
-      background-size: 22px 22px;
-    }
-
     .mini-kpi-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -328,9 +285,9 @@
     }
 
     .mini-kpi {
-      border: 3px solid #0A0A0A;
+      border: 3px solid var(--acid-black);
       padding: 10px;
-      box-shadow: 4px 4px 0 0 #0A0A0A;
+      box-shadow: 4px 4px 0 0 var(--acid-black);
     }
 
     .mini-steps {
@@ -340,10 +297,10 @@
     }
 
     .mini-step {
-      border: 2px solid #00F0FF;
-      background: #141414;
+      border: 2px solid var(--acid-cyan);
+      background: var(--surface-dark-panel);
       padding: 10px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 11px;
     }
 
@@ -356,7 +313,7 @@
       border: 3px solid var(--acid-black);
       box-shadow: 6px 6px 0 0 var(--acid-black);
       padding: 10px 16px;
-      font-family: "JetBrains Mono", monospace;
+      font-family: var(--font-code-family);
       font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
@@ -371,27 +328,31 @@
   </style>
 </head>
 <body>
-  <div class="top-stripe"></div>
+  <div class="acid-top-stripe"></div>
   <div class="wrap">
-    <span class="badge">ACID NEO-BRUTALISM // PRESENTATION KIT</span>
+    <div class="topbar">
+      <span class="badge">NEO-BRUTALISM // DUAL-MODE SYSTEM v2.0</span>
+      <button type="button" class="mode-toggle" id="mode-toggle" aria-pressed="false">
+        SWITCH TO ACID MODE
+      </button>
+    </div>
+
     <h1 class="hero-title">
       DESIGN SYSTEM<br />
-      <span class="hero-stamp">FOR SLIDES &amp; DECKS</span>
+      <span class="hero-stamp">NORMAL + ACID</span>
     </h1>
     <p class="lead">
-      Visual reference extracted from <code>dimka-web</code>. Click any color swatch to copy its HEX code. Use 0px corners, 3–4px solid <code>#0A0A0A</code> borders, and zero-blur hard offset shadows across PowerPoint, Google Slides, Keynote, Figma, or Slidev.
+      Dual-mode Neo-Brutalism design system. <strong>Normal mode</strong> (default) uses calm editorial canvases and muted high-contrast accents. Toggle <strong>Acid mode</strong> above to preview the full-voltage neon palette. Click any swatch to copy its active HEX code.
     </p>
 
-    <!-- 01 COLORS -->
     <section class="section">
       <div class="section-head">
-        <h2>01 // COLOR PALETTE</h2>
+        <h2>01 // COLOR PALETTE (<span id="mode-label">NORMAL</span>)</h2>
         <span class="hint">CLICK ANY SWATCH TO COPY HEX</span>
       </div>
       <div class="swatches" id="swatch-grid"></div>
     </section>
 
-    <!-- 02 TYPOGRAPHY -->
     <section class="section">
       <div class="section-head">
         <h2>02 // TYPOGRAPHY (LATIN + CYRILLIC)</h2>
@@ -399,7 +360,7 @@
       </div>
       <div class="type-grid">
         <div class="card">
-          <div class="card-header" style="background: #E8FF00;">
+          <div class="card-header" style="background: var(--acid-yellow);">
             <span>DISPLAY / HEADINGS</span>
             <span>600–900</span>
           </div>
@@ -414,13 +375,13 @@
         </div>
 
         <div class="card">
-          <div class="card-header" style="background: #00F0FF;">
+          <div class="card-header" style="background: var(--acid-cyan);">
             <span>BODY / BULLETS</span>
             <span>400–700</span>
           </div>
           <div class="card-body">
             <div style="font-size: 20px; font-weight: 700; line-height: 1.35;">
-              IBM Plex Sans — четкий технический шрифт для слайдов и карточек.
+              IBM Plex Sans — четкий технический шрифт для сайтов и слайдов.
             </div>
             <p style="font-size: 14px; font-weight: 600; margin-top: 10px;">
               Lead: 20pt Bold · Bullets: 16pt SemiBold inside white (#FFFFFF) or dark (#141414) bordered cards.
@@ -429,12 +390,12 @@
         </div>
 
         <div class="card">
-          <div class="card-header" style="background: #39FF14;">
+          <div class="card-header" style="background: var(--acid-lime);">
             <span>MONO / CODE / TAGS</span>
             <span>400–800</span>
           </div>
           <div class="card-body">
-            <div class="font-mono" style="background: #0A0A0A; color: #39FF14; padding: 12px; font-size: 13px; font-weight: 800; line-height: 1.5;">
+            <div class="font-mono" style="background: var(--acid-black); color: var(--acid-lime); padding: 12px; font-size: 13px; font-weight: 800; line-height: 1.5;">
               01 // ARCHITECTURE<br />
               &gt; latency &lt; 350ms @ &gt;1M req/day<br />
               &gt; Aerospike RAM: -8%
@@ -447,57 +408,53 @@
       </div>
     </section>
 
-    <!-- 03 PATTERNS -->
     <section class="section">
       <div class="section-head">
-        <h2>03 // SLIDE BACKGROUNDS &amp; MOTIFS</h2>
+        <h2>03 // BACKGROUNDS &amp; MOTIFS</h2>
         <span class="hint">0PX RADIUS · 3–4PX BORDERS · HARD SHADOWS</span>
       </div>
       <div class="pattern-grid">
-        <div class="pattern-box p-grid-light">
-          <span class="pattern-label">ACID GRID LIGHT (32PX)</span>
+        <div class="pattern-box bg-acid-grid" style="background-color: var(--canvas-hero);">
+          <span class="pattern-label">GRID LIGHT (32PX)</span>
         </div>
-        <div class="pattern-box p-grid-dark">
-          <span class="pattern-label" style="background:#39FF14; color:#0A0A0A;">ACID GRID DARK (36PX)</span>
+        <div class="pattern-box bg-acid-grid-dark" style="background-color: var(--canvas-projects);">
+          <span class="pattern-label" style="background: var(--acid-lime); color: var(--acid-black);">GRID DARK (36PX)</span>
         </div>
-        <div class="pattern-box p-dots">
-          <span class="pattern-label">ACID DOTS (16PX)</span>
+        <div class="pattern-box bg-acid-dots" style="background-color: var(--canvas-edge);">
+          <span class="pattern-label">DOTS (16PX)</span>
         </div>
-        <div class="pattern-box p-hazard">
+        <div class="pattern-box bg-hazard-stripe">
           <span class="pattern-label">HAZARD STRIPE (-45DEG)</span>
         </div>
       </div>
     </section>
 
-    <!-- 04 MINI 16:9 SLIDE MOCKUPS -->
     <section class="section">
       <div class="section-head">
         <h2>04 // 16:9 SLIDE ARCHETYPES</h2>
         <span class="hint">ALTERNATE CANVASES FOR VISUAL RHYTHM</span>
       </div>
       <div class="slides-grid">
-        <!-- Cover Slide -->
-        <div class="slide slide-cover">
-          <span class="font-mono" style="display:inline-block; width:fit-content; background:#0A0A0A; color:#39FF14; padding:3px 8px; font-size:10px; font-weight:800;">
+        <div class="slide bg-acid-grid" style="background-color: var(--canvas-hero);">
+          <span class="font-mono" style="display:inline-block; width:fit-content; background:var(--acid-black); color:var(--acid-lime); padding:3px 8px; font-size:10px; font-weight:800;">
             01 // COVER SLIDE
           </span>
           <div>
             <div class="font-display" style="font-size: 22px; font-weight: 900; line-height: 1.05;">
               HIGH-LOAD<br />
-              <span style="display:inline-block; background:#FF00AA; color:#FFF; border:3px solid #0A0A0A; padding:2px 8px; box-shadow:4px 4px 0 #0A0A0A; transform:rotate(-1deg); margin-top:4px;">
+              <span style="display:inline-block; background:var(--acid-pink); color:#FFF; border:3px solid var(--acid-black); padding:2px 8px; box-shadow:4px 4px 0 var(--acid-black); transform:rotate(-1deg); margin-top:4px;">
                 BACKEND TALK
               </span>
             </div>
           </div>
-          <div style="background:#FFF; border:3px solid #0A0A0A; border-left:6px solid #0A0A0A; padding:8px 10px; font-size:11px; font-weight:700; box-shadow:4px 4px 0 #0A0A0A;">
+          <div style="background:#FFF; border:3px solid var(--acid-black); border-left:6px solid var(--acid-black); padding:8px 10px; font-size:11px; font-weight:700; box-shadow:4px 4px 0 var(--acid-black);">
             Dmitrii Kalinin · Distributed Systems · Go &amp; Python
           </div>
         </div>
 
-        <!-- KPI Slide -->
-        <div class="slide slide-kpi">
+        <div class="slide bg-acid-dots" style="background-color: var(--canvas-edge);">
           <div>
-            <span class="font-mono" style="background:#0A0A0A; color:#E8FF00; padding:3px 8px; font-size:10px; font-weight:800;">
+            <span class="font-mono" style="background:var(--acid-black); color:var(--acid-yellow); padding:3px 8px; font-size:10px; font-weight:800;">
               02 // PROOF OF IMPACT
             </span>
             <div class="font-display" style="font-size: 16px; font-weight: 900; margin-top: 8px;">
@@ -505,47 +462,46 @@
             </div>
           </div>
           <div class="mini-kpi-row">
-            <div class="mini-kpi" style="background:#E8FF00;">
+            <div class="mini-kpi" style="background:var(--acid-yellow);">
               <div class="font-display" style="font-size:20px; font-weight:900;">&gt;1M</div>
               <div class="font-mono" style="font-size:9px; font-weight:800;">REQ / DAY</div>
             </div>
-            <div class="mini-kpi" style="background:#FF00AA; color:#FFF;">
+            <div class="mini-kpi" style="background:var(--acid-pink); color:#FFF;">
               <div class="font-display" style="font-size:20px; font-weight:900;">-60%</div>
               <div class="font-mono" style="font-size:9px; font-weight:800;">PIPELINE TIME</div>
             </div>
-            <div class="mini-kpi" style="background:#39FF14;">
+            <div class="mini-kpi" style="background:var(--acid-lime);">
               <div class="font-display" style="font-size:20px; font-weight:900;">-8%</div>
               <div class="font-mono" style="font-size:9px; font-weight:800;">RAM SAVED</div>
             </div>
           </div>
-          <div class="font-mono" style="font-size:10px; font-weight:800; background:#0A0A0A; color:#39FF14; padding:5px 8px;">
+          <div class="font-mono" style="font-size:10px; font-weight:800; background:var(--acid-black); color:var(--acid-lime); padding:5px 8px;">
             &gt; Production numbers beat adjectives
           </div>
         </div>
 
-        <!-- Dark Architecture Slide -->
-        <div class="slide slide-arch">
+        <div class="slide bg-acid-grid-dark" style="background-color: var(--canvas-projects); color: #FFFFFF;">
           <div>
-            <span class="font-mono" style="background:#E8FF00; color:#0A0A0A; padding:3px 8px; font-size:10px; font-weight:800;">
+            <span class="font-mono" style="background:var(--acid-yellow); color:var(--acid-black); padding:3px 8px; font-size:10px; font-weight:800;">
               03 // ARCHITECTURE
             </span>
-            <div class="font-display" style="font-size: 16px; font-weight: 900; margin-top: 8px; color:#E8FF00;">
+            <div class="font-display" style="font-size: 16px; font-weight: 900; margin-top: 8px; color:var(--acid-yellow);">
               SERVICE PIPELINE
             </div>
           </div>
           <div class="mini-steps">
-            <div class="mini-step" style="background:#E8FF00; color:#0A0A0A; border-color:#E8FF00; box-shadow:3px 3px 0 #00F0FF;">
+            <div class="mini-step" style="background:var(--acid-yellow); color:var(--acid-black); border-color:var(--acid-yellow); box-shadow:3px 3px 0 var(--acid-cyan);">
               <strong>STEP 01</strong><br />API Gateway
             </div>
-            <div class="mini-step" style="box-shadow:3px 3px 0 #FF00AA;">
-              <strong style="color:#39FF14;">STEP 02</strong><br />Go Workers
+            <div class="mini-step" style="box-shadow:3px 3px 0 var(--acid-pink);">
+              <strong style="color:var(--acid-lime);">STEP 02</strong><br />Go Workers
             </div>
-            <div class="mini-step" style="box-shadow:3px 3px 0 #39FF14;">
-              <strong style="color:#00F0FF;">STEP 03</strong><br />Scylla / PG
+            <div class="mini-step" style="box-shadow:3px 3px 0 var(--acid-lime);">
+              <strong style="color:var(--acid-cyan);">STEP 03</strong><br />Scylla / PG
             </div>
           </div>
           <div class="font-mono" style="font-size:10px; color:#D4D4D4;">
-            Dark terminal canvas (#0A0A0A) keeps diagrams &amp; code crisp on projectors
+            Dark terminal canvas keeps diagrams &amp; code crisp on projectors
           </div>
         </div>
       </div>
@@ -555,22 +511,41 @@
   <div class="toast" id="toast">COPIED!</div>
 
   <script>
-    const colors = [
-      { name: "Acid Yellow", hex: "#E8FF00", text: "#0A0A0A", role: "Primary hero & cover canvas, loudest accent" },
-      { name: "Acid Lime", hex: "#39FF14", text: "#0A0A0A", role: "Terminal text on dark, positive KPI deltas" },
-      { name: "Acid Pink", hex: "#FF00AA", text: "#FFFFFF", role: "Tilted stamps, primary CTA, divider slides" },
-      { name: "Acid Cyan", hex: "#00F0FF", text: "#0A0A0A", role: "KPI / data slides, secondary highlights" },
-      { name: "Acid Orange", hex: "#FF4D00", text: "#FFFFFF", role: "Focus callouts, urgent stickers" },
-      { name: "Acid Violet", hex: "#9D00FF", text: "#FFFFFF", role: "Category stamps & secondary badges" },
-      { name: "Acid Blue", hex: "#0047FF", text: "#FFFFFF", role: "Technical tags & contrast accents" },
-      { name: "Acid Black", hex: "#0A0A0A", text: "#FFFFFF", role: "All borders, hard shadows, dark slide canvas" },
-      { name: "Pure White", hex: "#FFFFFF", text: "#0A0A0A", role: "Readable content cards over neon slides" },
-      { name: "Soft Yellow", hex: "#F5FF7A", text: "#0A0A0A", role: "Zebra-striped spec / table rows" },
-      { name: "Dark Panel", hex: "#141414", text: "#39FF14", role: "Inner code / terminal boxes on #0A0A0A" },
-    ];
+    const palettes = {
+      normal: [
+        { name: "Ochre Yellow", hex: "#F2D55B", text: "#0A0A0A", role: "Warm highlight, active badges, secondary CTA" },
+        { name: "Mint Emerald", hex: "#4FD18B", text: "#0A0A0A", role: "Terminal text on dark, positive KPI deltas" },
+        { name: "Crimson Rose", hex: "#C93B5F", text: "#FFFFFF", role: "Tilted stamps, primary CTA, accent shadows" },
+        { name: "Sky Teal", hex: "#67C6D9", text: "#0A0A0A", role: "Secondary highlights, data callouts, links" },
+        { name: "Terracotta", hex: "#C25322", text: "#FFFFFF", role: "Focus callout stickers, emphasis banners" },
+        { name: "Indigo Violet", hex: "#5B4B8A", text: "#FFFFFF", role: "Category stamps & timeline headers" },
+        { name: "Cobalt Blue", hex: "#2B59C3", text: "#FFFFFF", role: "Technical tags & contrast accents" },
+        { name: "Hero Paper", hex: "#F4F1E8", text: "#0A0A0A", role: "Editorial warm paper hero canvas" },
+        { name: "Mist Blue", hex: "#E3EDF2", text: "#0A0A0A", role: "Calm metrics / edge section canvas" },
+        { name: "Slate Indigo", hex: "#2D3250", text: "#FFFFFF", role: "Deep architectural AI / divider canvas" },
+        { name: "Parchment", hex: "#EFEAD8", text: "#0A0A0A", role: "Zebra-striped spec & table rows" },
+        { name: "Ink Black", hex: "#0A0A0A", text: "#FFFFFF", role: "All borders, hard shadows, dark canvas" },
+      ],
+      acid: [
+        { name: "Acid Yellow", hex: "#E8FF00", text: "#0A0A0A", role: "Primary hero & cover canvas, loudest accent" },
+        { name: "Acid Lime", hex: "#39FF14", text: "#0A0A0A", role: "Terminal text on dark, positive KPI deltas" },
+        { name: "Acid Pink", hex: "#FF00AA", text: "#FFFFFF", role: "Tilted stamps, primary CTA, divider slides" },
+        { name: "Acid Cyan", hex: "#00F0FF", text: "#0A0A0A", role: "KPI / data slides, secondary highlights" },
+        { name: "Acid Orange", hex: "#FF4D00", text: "#FFFFFF", role: "Focus callouts, urgent stickers" },
+        { name: "Acid Violet", hex: "#9D00FF", text: "#FFFFFF", role: "Category stamps & secondary badges" },
+        { name: "Acid Blue", hex: "#0047FF", text: "#FFFFFF", role: "Technical tags & contrast accents" },
+        { name: "Acid Black", hex: "#0A0A0A", text: "#FFFFFF", role: "All borders, hard shadows, dark slide canvas" },
+        { name: "Pure White", hex: "#FFFFFF", text: "#0A0A0A", role: "Readable content cards over neon slides" },
+        { name: "Soft Yellow", hex: "#F5FF7A", text: "#0A0A0A", role: "Zebra-striped spec / table rows" },
+        { name: "Dark Panel", hex: "#141414", text: "#39FF14", role: "Inner code / terminal boxes on #0A0A0A" },
+      ],
+    };
 
     const grid = document.getElementById("swatch-grid");
     const toast = document.getElementById("toast");
+    const toggleBtn = document.getElementById("mode-toggle");
+    const modeLabel = document.getElementById("mode-label");
+    let currentMode = "normal";
     let timer;
 
     function showToast(msg) {
@@ -580,29 +555,50 @@
       timer = setTimeout(() => toast.classList.remove("show"), 1600);
     }
 
-    colors.forEach((c) => {
-      const el = document.createElement("div");
-      el.className = "swatch";
-      el.innerHTML = `
-        <div class="swatch-fill" style="background:${c.hex}; color:${c.text};">
-          <span>${c.hex}</span>
-          <span>COPY</span>
-        </div>
-        <div class="swatch-meta">
-          <p class="swatch-name">${c.name}</p>
-          <p class="swatch-role">${c.role}</p>
-        </div>
-      `;
-      el.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(c.hex);
-          showToast(`COPIED ${c.hex} (${c.name})`);
-        } catch {
-          showToast(c.hex);
-        }
+    function renderSwatches() {
+      grid.innerHTML = "";
+      palettes[currentMode].forEach((c) => {
+        const el = document.createElement("div");
+        el.className = "swatch";
+        el.innerHTML = `
+          <div class="swatch-fill" style="background:${c.hex}; color:${c.text};">
+            <span>${c.hex}</span>
+            <span>COPY</span>
+          </div>
+          <div class="swatch-meta">
+            <p class="swatch-name">${c.name}</p>
+            <p class="swatch-role">${c.role}</p>
+          </div>
+        `;
+        el.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(c.hex);
+            showToast(`COPIED ${c.hex} (${c.name})`);
+          } catch {
+            showToast(c.hex);
+          }
+        });
+        grid.appendChild(el);
       });
-      grid.appendChild(el);
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      currentMode = currentMode === "normal" ? "acid" : "normal";
+      if (currentMode === "acid") {
+        document.documentElement.dataset.theme = "acid";
+        toggleBtn.textContent = "ACID MODE: ON (SWITCH TO NORMAL)";
+        toggleBtn.setAttribute("aria-pressed", "true");
+        modeLabel.textContent = "ACID";
+      } else {
+        delete document.documentElement.dataset.theme;
+        toggleBtn.textContent = "SWITCH TO ACID MODE";
+        toggleBtn.setAttribute("aria-pressed", "false");
+        modeLabel.textContent = "NORMAL";
+      }
+      renderSwatches();
     });
+
+    renderSwatches();
   </script>
 </body>
 </html>

@@ -1,26 +1,51 @@
-/* Acid Neo-Brutalism — Framework-Agnostic Design Tokens */
+/* Dimka Neo-Brutalism Design System — Two-Mode Tokens (Normal default + Acid mode) */
 
+/* Mode 1: Normal (Default — Editorial / Calm Neo-Brutalism) */
 :root {
   /* Brand Palette */
-  --acid-yellow: #E8FF00;
-  --acid-lime: #39FF14;
-  --acid-pink: #FF00AA;
-  --acid-cyan: #00F0FF;
-  --acid-orange: #FF4D00;
-  --acid-violet: #9D00FF;
-  --acid-blue: #0047FF;
-  --acid-danger: #FF2A00;
+  --acid-yellow: #F2D55B;
+  --acid-lime: #4FD18B;
+  --acid-pink: #C93B5F;
+  --acid-pink-hover: #DB4B70;
+  --acid-cyan: #67C6D9;
+  --acid-cyan-hover: #84D4E4;
+  --acid-orange: #C25322;
+  --acid-orange-hover: #D46432;
+  --acid-violet: #5B4B8A;
+  --acid-blue: #2B59C3;
+  --acid-danger: #C9362C;
+  --acid-danger-hover: #B02D24;
 
   /* Neutrals */
   --acid-black: #0A0A0A;
   --surface-white: #FFFFFF;
-  --surface-soft-yellow: #F5FF7A;
+  --surface-soft-yellow: #EFEAD8;
+  --surface-cream: #FAF8F2;
   --surface-dark-panel: #141414;
   --ink-muted-light: #1F1F1F;
   --ink-muted-dark: #D4D4D4;
 
+  /* Section Canvases */
+  --canvas-hero: #F4F1E8;
+  --canvas-edge: #E3EDF2;
+  --canvas-experience: #FAF8F2;
+  --canvas-projects: #0F1115;
+  --canvas-ai: #2D3250;
+  --canvas-stack: #E4EFE8;
+  --canvas-credentials: #393E56;
+  --canvas-footer: #DDD6C7;
+  --canvas-cta: #FAF8F2;
+  --marquee-secondary-bg: #2D3250;
+  --marquee-secondary-sep: #F2D55B;
+
+  /* Pattern Opacity / Colors */
+  --pattern-grid-light: rgba(10, 10, 10, 0.08);
+  --pattern-grid-dark-v: rgba(79, 209, 139, 0.11);
+  --pattern-grid-dark-h: rgba(103, 198, 217, 0.11);
+  --pattern-dot-color: rgba(10, 10, 10, 0.22);
+
   /* Semantic UI Tokens (shadcn / Tailwind compatible) */
-  --background: var(--acid-yellow);
+  --background: var(--canvas-hero);
   --foreground: var(--acid-black);
   --card: var(--surface-white);
   --card-foreground: var(--acid-black);
@@ -58,4 +83,41 @@
   --font-display-family: var(--font-display, "Unbounded"), ui-sans-serif, system-ui, sans-serif;
   --font-body-family: var(--font-body, "IBM Plex Sans"), ui-sans-serif, system-ui, sans-serif;
   --font-code-family: var(--font-code, "JetBrains Mono"), ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Mode 2: Acid (Full-Voltage Acid Neo-Brutalism) */
+:root[data-theme="acid"],
+.theme-acid {
+  --acid-yellow: #E8FF00;
+  --acid-lime: #39FF14;
+  --acid-pink: #FF00AA;
+  --acid-pink-hover: #FF2AC0;
+  --acid-cyan: #00F0FF;
+  --acid-cyan-hover: #6BF7FF;
+  --acid-orange: #FF4D00;
+  --acid-orange-hover: #FF6A26;
+  --acid-violet: #9D00FF;
+  --acid-blue: #0047FF;
+  --acid-danger: #FF2A00;
+  --acid-danger-hover: #D92300;
+
+  --surface-soft-yellow: #F5FF7A;
+  --surface-cream: #FFFDF0;
+
+  --canvas-hero: #E8FF00;
+  --canvas-edge: #00F0FF;
+  --canvas-experience: #FFFDF0;
+  --canvas-projects: #0A0A0A;
+  --canvas-ai: #FF00AA;
+  --canvas-stack: #39FF14;
+  --canvas-credentials: #9D00FF;
+  --canvas-footer: #FF4D00;
+  --canvas-cta: #E8FF00;
+  --marquee-secondary-bg: #FF00AA;
+  --marquee-secondary-sep: #0A0A0A;
+
+  --pattern-grid-light: rgba(10, 10, 10, 0.14);
+  --pattern-grid-dark-v: rgba(57, 255, 20, 0.16);
+  --pattern-grid-dark-h: rgba(255, 0, 170, 0.16);
+  --pattern-dot-color: #0A0A0A;
 }
