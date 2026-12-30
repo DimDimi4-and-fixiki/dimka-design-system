@@ -1,0 +1,22 @@
+{
+  "name": "dimka-design-system",
+  "version": "1.0.0",
+  "description": "Acid Neo-Brutalism design tokens, CSS theme, Tailwind v4 preset, and presentation style guide",
+  "license": "MIT",
+  "files": [
+    "tokens.json",
+    "DESIGN_SYSTEM.md",
+    "preview.html",
+    "css"
+  ],
+  "exports": {
+    "./tokens.json": "./tokens.json",
+    "./tokens.css": "./css/tokens.css",
+    "./utilities.css": "./css/utilities.css",
+    "./all.css": "./css/all.css",
+    "./tailwind.css": "./css/tailwind.css"
+  },
+  "sideEffects": [
+    "*.css"
+  ]
+}

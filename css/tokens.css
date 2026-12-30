@@ -1,0 +1,61 @@
+/* Acid Neo-Brutalism — Framework-Agnostic Design Tokens */
+
+:root {
+  /* Brand Palette */
+  --acid-yellow: #E8FF00;
+  --acid-lime: #39FF14;
+  --acid-pink: #FF00AA;
+  --acid-cyan: #00F0FF;
+  --acid-orange: #FF4D00;
+  --acid-violet: #9D00FF;
+  --acid-blue: #0047FF;
+  --acid-danger: #FF2A00;
+
+  /* Neutrals */
+  --acid-black: #0A0A0A;
+  --surface-white: #FFFFFF;
+  --surface-soft-yellow: #F5FF7A;
+  --surface-dark-panel: #141414;
+  --ink-muted-light: #1F1F1F;
+  --ink-muted-dark: #D4D4D4;
+
+  /* Semantic UI Tokens (shadcn / Tailwind compatible) */
+  --background: var(--acid-yellow);
+  --foreground: var(--acid-black);
+  --card: var(--surface-white);
+  --card-foreground: var(--acid-black);
+  --popover: var(--surface-white);
+  --popover-foreground: var(--acid-black);
+  --primary: var(--acid-black);
+  --primary-foreground: var(--acid-yellow);
+  --secondary: var(--acid-cyan);
+  --secondary-foreground: var(--acid-black);
+  --muted: var(--surface-soft-yellow);
+  --muted-foreground: var(--ink-muted-light);
+  --accent: var(--acid-pink);
+  --accent-foreground: var(--surface-white);
+  --destructive: var(--acid-danger);
+  --border: var(--acid-black);
+  --input: var(--acid-black);
+  --ring: var(--acid-pink);
+
+  /* Geometry */
+  --radius: 0px;
+  --border-standard: 3px solid var(--acid-black);
+  --border-heavy: 4px solid var(--acid-black);
+  --border-accent-left: 6px solid var(--acid-black);
+
+  /* Hard Offset Shadows (0px blur) */
+  --shadow-sm: 4px 4px 0 0 var(--acid-black);
+  --shadow-md: 6px 6px 0 0 var(--acid-black);
+  --shadow-lg: 10px 10px 0 0 var(--acid-black);
+  --shadow-lime: 7px 7px 0 0 var(--acid-lime);
+  --shadow-pink: 7px 7px 0 0 var(--acid-pink);
+  --shadow-cyan: 7px 7px 0 0 var(--acid-cyan);
+  --shadow-yellow: 7px 7px 0 0 var(--acid-yellow);
+
+  /* Typography (works with both next/font CSS vars and standard Google Fonts) */
+  --font-display-family: var(--font-display, "Unbounded"), ui-sans-serif, system-ui, sans-serif;
+  --font-body-family: var(--font-body, "IBM Plex Sans"), ui-sans-serif, system-ui, sans-serif;
+  --font-code-family: var(--font-code, "JetBrains Mono"), ui-monospace, SFMono-Regular, monospace;
+}
